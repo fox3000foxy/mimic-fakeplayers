@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "ambientocclusion": false
+}

@@ -1,0 +1,17 @@
+{
+  "horror_transition": {
+    "sounds": [
+      "mimic:horror_transition"
+    ]
+  },
+  "grahamcracker_yum": {
+    "sounds": [
+      "mimic:grahamcracker_yum"
+    ]
+  },
+  "mrbug_transformation": {
+    "sounds": [
+      "mimic:mrbug_transformation"
+    ]
+  }
+}

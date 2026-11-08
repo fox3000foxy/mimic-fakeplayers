@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "jimsmineshaft:cash_stack_hundreds"
+    },
+    {
+      "item": "jimsmineshaft:cash_stack_hundreds"
+    }
+  ],
+  "result": {
+    "id": "jimsmineshaft:hundred_dollar_bill",
+    "count": 1
+  }
+}

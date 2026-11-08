@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "mimic:block/blue_glow_block" }
+  }
+}

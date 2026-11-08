@@ -1,0 +1,63 @@
+{
+  "parent": "jimsmineshaft:custom/flashlight",
+  "textures": {
+    "0": "jimsmineshaft:block/flashlightoff",
+    "particle": "minecraft:item/blaze_rod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 0
+      },
+      "model": "jimsmineshaft:item/flashlight_0"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 1
+      },
+      "model": "jimsmineshaft:item/flashlight_1"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 2
+      },
+      "model": "jimsmineshaft:item/flashlight_2"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 3
+      },
+      "model": "jimsmineshaft:item/flashlight_3"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 4
+      },
+      "model": "jimsmineshaft:item/flashlight_4"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 5
+      },
+      "model": "jimsmineshaft:item/flashlight_5"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 6
+      },
+      "model": "jimsmineshaft:item/flashlight_6"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 7
+      },
+      "model": "jimsmineshaft:item/flashlight_7"
+    },
+    {
+      "predicate": {
+        "jimsmineshaft:flashlight/flashlightonfull": 8
+      },
+      "model": "jimsmineshaft:item/flashlight_8"
+    }
+  ]
+}

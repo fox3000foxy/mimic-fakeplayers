@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "mimic:block/yellow_glow_block" }
+  }
+}

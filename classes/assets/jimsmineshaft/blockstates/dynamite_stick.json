@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "attachment=down,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_b_a"
+    },
+    "attachment=down,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_b_b"
+    },
+    "attachment=down,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_b_c"
+    },
+    "attachment=up,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_t_a"
+    },
+    "attachment=up,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_t_b"
+    },
+    "attachment=up,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_t_c"
+    },
+    "attachment=east,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_e_a"
+    },
+    "attachment=east,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_e_b"
+    },
+    "attachment=east,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_e_c"
+    },
+    "attachment=west,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_w_a"
+    },
+    "attachment=west,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_w_b"
+    },
+    "attachment=west,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_w_c"
+    },
+    "attachment=north,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_s_a"
+    },
+    "attachment=north,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_s_b"
+    },
+    "attachment=north,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_s_c"
+    },
+    "attachment=south,variant=0": {
+      "model": "jimsmineshaft:block/dynamite2_n_a"
+    },
+    "attachment=south,variant=1": {
+      "model": "jimsmineshaft:block/dynamite2_n_b"
+    },
+    "attachment=south,variant=2": {
+      "model": "jimsmineshaft:block/dynamite2_n_c"
+    }
+  }
+}

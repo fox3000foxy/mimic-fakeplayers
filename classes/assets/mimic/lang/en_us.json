@@ -1,0 +1,22 @@
+{
+  "itemGroup.examplemod": "Example Mod Tab",
+  "block.examplemod.example_block": "Example Block",
+  "item.examplemod.example_item": "Example Item",
+  "key.mimic.microphone_settings": "Open Microphone Settings",
+  "key.mimic.toggle_movement_recording": "Toggle Movement Recording",
+  "key.categories.mimic": "Spatial Audio",
+  "entity.mimic.paulasaurus": "Paulasaurus",
+  "entity.mimic.player_dummy_wide": "Player Transformation Dummy",
+  "item.mimic.paulasaurus_spawn_egg": "Paulasaurus Spawn Egg",
+  "entity.mimic.basic_steve": "Steve",
+  "entity.mimic.mrbug": "Mrbug",
+  "entity.mimic.mrbug_player_model": "Mrbug Transformation",
+  "item.mimic.basic_steve_spawn_egg": "Steve Spawn Egg",
+  "block.mimic.red_glow_block": "Red Glow Block",
+  "block.mimic.green_glow_block": "Green Glow Block",
+  "block.mimic.blue_glow_block": "Blue Glow Block",
+  "block.mimic.yellow_glow_block": "Yellow Glow Block",
+  "block.mimic.orange_glow_block": "Orange Glow Block",
+  "block.mimic.purple_glow_block": "Purple Glow Block",
+  "block.mimic.pink_glow_block": "Pink Glow Block"
+}

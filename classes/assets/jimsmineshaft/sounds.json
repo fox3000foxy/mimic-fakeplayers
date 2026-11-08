@@ -1,0 +1,791 @@
+{
+  "pickupbit2": {
+    "subtitle": "subtitles.pickupbit2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup2",
+        "stream": false
+      }
+    ]
+  },
+  "pickupbit1": {
+    "subtitle": "subtitles.pickupbit1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup1",
+        "stream": false
+      }
+    ]
+  },
+  "pickupbit4": {
+    "subtitle": "subtitles.pickupbit4",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup4",
+        "stream": false
+      }
+    ]
+  },
+  "pickupbit3": {
+    "subtitle": "subtitles.pickupbit3",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup3",
+        "stream": false
+      }
+    ]
+  },
+  "banging3": {
+    "subtitle": "subtitles.banging3",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:bang3",
+        "stream": false
+      }
+    ]
+  },
+  "banging2": {
+    "subtitle": "subtitles.banging2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:bang2",
+        "stream": false
+      }
+    ]
+  },
+  "cartstep1": {
+    "subtitle": "subtitles.cartstep1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:cartstep1",
+        "stream": false
+      }
+    ]
+  },
+  "banging5": {
+    "subtitle": "subtitles.banging5",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:bang5",
+        "stream": false
+      }
+    ]
+  },
+  "banging4": {
+    "subtitle": "subtitles.banging4",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:bang4",
+        "stream": false
+      }
+    ]
+  },
+  "pressuredrill2": {
+    "subtitle": "subtitles.pressuredrill2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pressuredrill2",
+        "stream": false
+      }
+    ]
+  },
+  "banging": {
+    "subtitle": "subtitles.banging",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:bang1",
+        "stream": false
+      }
+    ]
+  },
+  "rock3": {
+    "subtitle": "subtitles.rock3",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:rock3",
+        "stream": false
+      }
+    ]
+  },
+  "rock1": {
+    "subtitle": "subtitles.rock1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:rock1",
+        "stream": false
+      }
+    ]
+  },
+  "rock2": {
+    "subtitle": "subtitles.rock2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:rock2",
+        "stream": false
+      }
+    ]
+  },
+  "pressuredrillstereo": {
+    "subtitle": "subtitles.pressuredrillstereo",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pressuredrillstereo2",
+        "stream": false
+      }
+    ]
+  },
+  "pressuredrilling": {
+    "subtitle": "subtitles.pressuredrilling",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pressuredrill",
+        "stream": false
+      }
+    ]
+  },
+  "pickup15": {
+    "subtitle": "subtitles.pickup15",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup15",
+        "stream": false
+      }
+    ]
+  },
+  "pickup11": {
+    "subtitle": "subtitles.pickup11",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup11",
+        "stream": false
+      }
+    ]
+  },
+  "pickup12": {
+    "subtitle": "subtitles.pickup12",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup12",
+        "stream": false
+      }
+    ]
+  },
+  "pickup13": {
+    "subtitle": "subtitles.pickup13",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup13",
+        "stream": false
+      }
+    ]
+  },
+  "pickup14": {
+    "subtitle": "subtitles.pickup14",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup14",
+        "stream": false
+      }
+    ]
+  },
+  "pickup10": {
+    "subtitle": "subtitles.pickup10",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup10",
+        "stream": false
+      }
+    ]
+  },
+  "pressuredrillshortened": {
+    "subtitle": "subtitles.pressuredrillshortened",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pressuredrillshortened",
+        "stream": false
+      }
+    ]
+  },
+  "elevatoropen": {
+    "subtitle": "subtitles.elevatoropen",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevatoropen",
+        "stream": false
+      }
+    ]
+  },
+  "pickup8": {
+    "subtitle": "subtitles.pickup8",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup8",
+        "stream": false
+      }
+    ]
+  },
+  "pickup9": {
+    "subtitle": "subtitles.pickup9",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup9",
+        "stream": false
+      }
+    ]
+  },
+  "pickup5": {
+    "subtitle": "subtitles.pickup5",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup5",
+        "stream": false
+      }
+    ]
+  },
+  "pickup6": {
+    "subtitle": "subtitles.pickup6",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup6",
+        "stream": false
+      }
+    ]
+  },
+  "pickup7": {
+    "subtitle": "subtitles.pickup7",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:pickup7",
+        "stream": false
+      }
+    ]
+  },
+  "cartthud2": {
+    "subtitle": "subtitles.cartthud2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:metalthud2",
+        "stream": false
+      }
+    ]
+  },
+  "elevatorclose": {
+    "subtitle": "subtitles.elevatorclose",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevatorclose",
+        "stream": false
+      }
+    ]
+  },
+  "cartthud1": {
+    "subtitle": "subtitles.cartthud1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:metalthud1",
+        "stream": false
+      }
+    ]
+  },
+  "stalker_impale": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:stalker_impale",
+        "stream": false
+      }
+    ]
+  },
+  "stalker_growl_1": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:stalker_growl_1",
+        "stream": false
+      }
+    ]
+  },
+  "stalker.emerge": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:stalker_emerge",
+        "stream": false
+      }
+    ]
+  },
+  "stalkerscream1": {
+    "subtitle": "subtitles.stalkerscream1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:stalkerscream1",
+        "stream": false
+      }
+    ]
+  },
+  "stalkerrip1": {
+    "subtitle": "subtitles.stalkerrip1",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:rip1",
+        "stream": false
+      }
+    ]
+  },
+  "stalkerrip2": {
+    "subtitle": "subtitles.stalkerrip2",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:rip2",
+        "stream": false
+      }
+    ]
+  },
+  "stalkercrack": {
+    "subtitle": "subtitles.stalkercrack",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:crack",
+        "stream": false
+      }
+    ]
+  },
+  "buttonclick": {
+    "subtitle": "subtitles.buttonclick",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:buttonclick",
+        "stream": false
+      }
+    ]
+  },
+  "flintlock_pistol_fire": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:flintlock_pistol_fire",
+        "stream": false
+      }
+    ]
+  },
+  "bigdoor": {
+    "subtitle": "subtitles.bigdoor",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:3x3door",
+        "stream": false
+      }
+    ]
+  },
+  "thud": {
+    "subtitle": "subtitles.thud",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:thud",
+        "stream": false
+      }
+    ]
+  },
+  "stalker_stab": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:stalker_stab",
+        "stream": false
+      }
+    ]
+  },
+  "batterycharge": {
+    "subtitle": "subtitles.batterycharge",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:batteryzap",
+        "stream": false
+      }
+    ]
+  },
+  "batterylevelbeep": {
+    "subtitle": "subtitles.batterylevelbeep",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:batterylevelbeep",
+        "stream": false
+      }
+    ]
+  },
+  "lighton": {
+    "subtitle": "subtitles.lighton",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:flashlighton",
+        "stream": false
+      }
+    ]
+  },
+  "elevator7": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator7",
+        "stream": false
+      }
+    ]
+  },
+  "elevatoractivatemain": {
+    "subtitle": "subtitles.elevatoractivatemain",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevatoractivate",
+        "stream": false
+      }
+    ]
+  },
+  "elevator6": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator6",
+        "stream": false
+      }
+    ]
+  },
+  "elevator8": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator8",
+        "stream": false
+      }
+    ]
+  },
+  "elevator3": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator3",
+        "stream": false
+      }
+    ]
+  },
+  "elevator2": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator2",
+        "stream": false
+      }
+    ]
+  },
+  "elevator5": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator5",
+        "stream": false
+      }
+    ]
+  },
+  "elevator4": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator4",
+        "stream": false
+      }
+    ]
+  },
+  "elevatorfinished": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevatordone",
+        "stream": false
+      }
+    ]
+  },
+  "elevatoractivatealt": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevatoractivatealternate",
+        "stream": false
+      }
+    ]
+  },
+  "elevator1": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:elevator1",
+        "stream": false
+      }
+    ]
+  },
+  "smalldoor": {
+    "subtitle": "subtitles.smalldoor",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:smalldoormono",
+        "stream": false
+      }
+    ]
+  },
+  "vision_stare_calm": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:shadow_guy_stare_calm",
+        "stream": false
+      }
+    ]
+  },
+  "vision_stare_angry": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:shadow_guy_stare_angry_1",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:shadow_guy_stare_angry_2",
+        "stream": false
+      }
+    ]
+  },
+  "entity.tommy_gun.shoot": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:tommy_gun",
+        "stream": false
+      }
+    ]
+  },
+  "vision_glitch": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:shadow_guy_glitch",
+        "stream": false
+      }
+    ]
+  },
+  "greasegunshoot": {
+    "subtitle": "subtitles.greasegunshoot",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:greasegunshot",
+        "stream": false
+      }
+    ]
+  },
+  "greasegunreload": {
+    "subtitle": "subtitles.greasegunreload",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:greasegunreload2",
+        "stream": false
+      }
+    ]
+  },
+  "unzip": {
+    "subtitle": "subtitles.unzip",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:unzipsfx",
+        "stream": false
+      }
+    ]
+  },
+  "flintlockreload": {
+    "subtitle": "subtitles.flintlockreload",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:flintlockreload",
+        "stream": false
+      }
+    ]
+  },
+  "bigdoor3x3": {
+    "subtitle": "subtitles.bigdoor3x3",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:3x3doormono",
+        "stream": false
+      }
+    ]
+  },
+  "thudd": {
+    "subtitle": "subtitles.thudd",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:thud",
+        "stream": false
+      }
+    ]
+  },
+  "amalgamation.hurt": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:amalgamation_hurt_1",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:amalgamation_hurt_2",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:amalgamation_hurt_3",
+        "stream": false
+      }
+    ]
+  },
+  "amalgamation.slice": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:amalgamation_slice",
+        "stream": false
+      }
+    ]
+  },
+  "squishwalk": {
+    "subtitle": "subtitles.squishwalk",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:squishblood",
+        "stream": false
+      }
+    ]
+  },
+  "amalgamation.death": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:amalgamation_death_1",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:amalgamation_death_2",
+        "stream": false
+      }
+    ]
+  },
+  "splat": {
+    "subtitle": "subtitles.splat",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:splat",
+        "stream": false
+      }
+    ]
+  },
+  "amalgamation.melee": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:amalgamation_melee_1",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:amalgamation_melee_2",
+        "stream": false
+      }
+    ]
+  },
+  "mines_additions_1": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:mines_additions_1",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_2",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_3",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_4",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_5",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_6",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_7",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_8",
+        "stream": false
+      },
+      {
+        "name": "jimsmineshaft:mines_additions_9",
+        "stream": false
+      }
+    ]
+  },
+  "slurp": {
+    "subtitle": "subtitles.slurp",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:slurp",
+        "stream": false
+      }
+    ]
+  },
+  "paradise_music": {
+    "sounds": [
+      {
+        "name": "jimsmineshaft:paradise_mineshaft_music",
+        "stream": true
+      }
+    ]
+  },
+  "cartsubmitted": {
+    "subtitle": "subtitles.cartsubmitted",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:cartsubmitted",
+        "stream": false
+      }
+    ]
+  },
+  "flintlockmono": {
+    "subtitle": "subtitles.flintlockmono",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:flintlocksfxmono",
+        "stream": false
+      }
+    ]
+  },
+  "fuse": {
+    "subtitle": "subtitles.jimsmineshaft.fuse",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:fuse",
+        "stream": false
+      }
+    ]
+  },
+  "grenade_pin_pull": {
+    "subtitle": "subtitles.jimsmineshaft.grenade_pin_pull",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:grenade_pin_pull",
+        "stream": false
+      }
+    ]
+  },
+  "lewis_machine_gun_fire": {
+    "subtitle": "subtitles.jimsmineshaft.lewis_machine_gun_fire",
+    "sounds": [
+      {
+        "name": "jimsmineshaft:lewis_machine_gun_fire",
+        "stream": false
+      }
+    ]
+  },
+  "flamethrower": {
+    "sounds": [
+      "jimsmineshaft:flamethrower"
+    ]
+  },
+  "flamethrower_reload": {
+    "sounds": [
+      "jimsmineshaft:flamethrower_reload"
+    ]
+  },
+  "muffled_metal_creaking": {
+    "sounds": [
+      "jimsmineshaft:muffled_metal_creaking"
+    ]
+  }
+}

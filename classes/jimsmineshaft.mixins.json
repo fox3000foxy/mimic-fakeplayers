@@ -1,0 +1,26 @@
+{
+  "required": true,
+  "package": "net.mcreator.jimsmineshaft.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "NoiseGeneratorSettingsMixin",
+    "CashResultSlotMixin",
+    "CashCrafterMixin",
+    "MimicClearanceNavigationMixin",
+    "ClearanceMoveControlMixin",
+    "MimicSidingPassageMixin",
+    "MimicStalkerDamageMixin",
+    "MrBugBlockCollisionMixin",
+    "MrBugPathfindingContextMixin",
+    "MrBugMoveControlMixin"
+  ],
+  "client": [
+    "PlayerAnimationMixin",
+    "PlayerAnimationRendererMixin",
+    "PlayerListMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.4"
+}
