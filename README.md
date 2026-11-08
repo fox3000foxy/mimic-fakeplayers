@@ -41,3 +41,24 @@ see `docs/PORTING.md` for the fidelity trade-offs and the TODO list
 
 - `main` — this port + clips + docs (no third-party code)
 - `reference/decomp` — verbatim CFR decompilation + analysis context for reference
+
+## Imitation learning: do we need it?
+
+Short answer: replay **is** imitation learning (non-parametric). A learned model
+only helps *above* the clip level. Details in `docs/PORTING.md` ("Should we
+train a model?").
+
+- Don't learn what replay already does exactly (low-level trajectories).
+- Do consider learning the **selection policy** (which clip, when) — the mod's
+  hardcoded 60/40 + cooldowns is the weakest link for believability.
+- Real data beats synthetic data: a genetic algorithm scoring "similar to
+  existing clips" cannot invent new behaviour (see `docs/PORTING.md`). It only
+  resamples your own fitness function — if that function were good enough, you
+  wouldn't need IL at all. Cheap augmentation (yaw rotation, mirroring,
+  time-scaling, stitching compatible clips) gives you volume for free; only
+  recording real players gives you diversity.
+- The mod ships its own data-collection tool: `MoveClipRecorder` (auto-records
+  any player standing still 40 ticks then moving, 3–12 s clips, saved to
+  `config/jimsmineshaft/<uuid>/movement_clips.json`). Or record without the mod:
+  a Mineflayer spectator bot logging player poses per tick produces the same
+  schema.

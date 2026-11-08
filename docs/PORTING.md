@@ -46,3 +46,46 @@ Consequences:
 4. Procedural LOITER/FOLLOW (`ANALYSIS.md` §4) for between-clip behaviour.
 5. `suspicion` auto-trigger (e.g. on sound without LOS) — the mod never wired it.
 6. Persist LRU usage to disk (`usage.json` equivalent).
+
+## Should we train a model?
+
+Replay is already imitation learning — non-parametric, zero approximation error.
+A learned model only makes sense where replay or hand-coded rules hit their
+ceiling:
+
+**Don't learn (replay wins):**
+
+- Low-level trajectories. Any behavioral-cloning model trained on these clips
+  just re-approximates `poseForFrame`, with compounding error on top.
+- Anything where the dataset has no coverage: 14k frames ≈ 12 min, flat ground
+  only (Δy = 0 everywhere). No model generalizes from that to stairs, doors,
+  water, combat strafing.
+
+**Do consider learning:**
+
+- The **selection policy** (which clip, when, with what cooldown). The mod's
+  60/40 split + fixed cooldowns + hardcoded triggers is the least believable
+  part. Even a contextual bandit over game state (nearby players, noise, LOS,
+  time-of-day) would beat it — and needs far less data than trajectory BC.
+- **Clip adaptation**: deforming a clip to fit blocked terrain instead of
+  rejecting it (`hasRoom` fail). This is style-constrained motion editing; a
+  generative model (or even trajectory optimization with a "stay close to the
+  demo" cost) fits here.
+
+**Genetic algorithm to grow the dataset — honest assessment:**
+
+- A GA optimizing "similar to existing clips + coherent" **adds no information
+  about human behaviour**. The model would learn your fitness function, not
+  humans. And if your fitness function captured "human-like" well enough to
+  generate data, you could select/steer with it directly and skip IL entirely.
+- Cheap augmentation already gives volume for free, no GA needed: yaw rotation
+  (already free via `yawAdjustment`), mirroring, time resampling, concatenating
+  end-compatible clips, small positional noise.
+- The one legitimate use of evolutionary/search methods here: **stitching**
+  (finding blendable clip pairs/transitions to build longer sequences) and
+  **terrain adaptation** (mutate a clip until it fits new geometry while
+  staying close to the demo). Both solve search problems, not data problems.
+- For genuinely new behaviour (slopes, doors, reactions to others), there is
+  no substitute: record real players. The mod's `MoveClipRecorder` does exactly
+  that — or log poses with a Mineflayer spectator bot on any server, no mod
+  required.
