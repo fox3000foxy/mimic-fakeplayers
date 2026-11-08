@@ -1,0 +1,16 @@
+{
+  "name": "mimic-fakeplayers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fake multiplayer bots with realistic human-like movement (Mineflayer/TS port of the Mimic movement system)",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc -p packages/bot",
+    "typecheck": "tsc --noEmit -p packages/bot",
+    "verify": "tsx packages/bot/scripts/verify-clips.ts",
+    "example:idle": "tsx packages/bot/examples/idle-bot.ts"
+  },
+  "workspaces": [
+    "packages/bot"
+  ]
+}

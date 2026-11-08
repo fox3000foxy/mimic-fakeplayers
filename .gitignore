@@ -1,0 +1,17 @@
+# Build / tooling
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Décompilation et artefacts du mod original (branche reference/decomp uniquement)
+classes/
+data/
+data-tmp/
+decompiled/
+tools/
+*.jar
+
+# Divers
+.agents/
+.env
+.DS_Store
