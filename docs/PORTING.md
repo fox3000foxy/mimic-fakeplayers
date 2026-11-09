@@ -13,7 +13,7 @@
 | 60/40 idle slot | `runIdleLoop` | exact probabilities |
 | `entity.moveTo` per tick | `ClipPlayer.stepToward` (walk 1 tick + `jump` on `jumped` frames) | approximate: vanilla physics carries the arc; sprint needs food+forward so sprint clips run slower than recorded |
 | `hasRoom` / `hasGroundSupport` | `src/behavior/room-check.ts` (`checkClipRoom`) | ported with documented approximations (`isFaceSturdy` → any solid shape; unknown chunks fail-safe). `RoomCheckBot` interface keeps it testable without a server; `scripts/verify-room-check.ts` covers wall/gap/jump/unloaded cases |
-| `LOADED_*` swivel alignment | **not ported yet** | TODO |
+| `LOADED_*` swivel alignment | `src/behavior/align.ts` (`alignToClip`, opt-in via `ClipPlayer` `align: true`) | body+head share one yaw (bot has no separate body yaw): 6°/tick yaw, 4°/tick pitch, 1.5° epsilon + 1 notch tolerance, 60-tick forced start. Same tick counts as the original |
 | LOITER/FOLLOW procedural | **not ported yet** | TODO (`docs/ANALYSIS.md` §4 has the recipe) |
 | horror, hunt, audio, rendering | excluded by design | — |
 
@@ -42,7 +42,7 @@ Consequences:
 
 1. ~~Room/ground pre-check per clip (`hasRoom` + `hasGroundSupport`).~~ Done (`room-check.ts`).
 2. ~~Jump handling on `jumped` frames.~~ Done (impulse press in `stepToward`).
-3. Swivel alignment before playback (6°/tick body, 9°/tick head, 60-tick cap).
+3. ~~Swivel alignment before playback (6°/tick body, 9°/tick head, 60-tick cap).~~ Done (`align.ts`, opt-in `align: true`): 6°/tick yaw + 4°/tick pitch, epsilon 1.5° + 1 notch, forced start at 60 ticks. Same tick counts as the original; single yaw (bot limitation).
 4. Procedural LOITER/FOLLOW (`ANALYSIS.md` §4) for between-clip behaviour.
 5. `suspicion` auto-trigger (e.g. on sound without LOS) — the mod never wired it.
 6. Persist LRU usage to disk (`usage.json` equivalent).

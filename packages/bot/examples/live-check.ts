@@ -21,6 +21,7 @@ const port = Number(process.env['MC_PORT'] ?? 25565);
 const username = process.env['MC_USERNAME'] ?? 'fakeplayer1';
 const clipsDir = process.env['MC_CLIPS_DIR'] ?? new URL('../../../clips', import.meta.url).pathname;
 const clipSpec = process.env['MC_CLIP'] ?? 'loaded__loaded_movement_clips#3';
+const useAlign = process.env['MC_ALIGN'] === '1';
 
 const [fileStem, clipNumStr] = clipSpec.split('#');
 const [kind, ...rest] = fileStem!.split('__');
@@ -49,7 +50,14 @@ bot.once('spawn', () => {
       let maxDev = 0;
       let jumpsSeen = 0;
       const player = new ClipPlayer(bot);
-      await player.play(clip, {
+      if (useAlign) {
+        // Face away from the clip's first frame to force a visible swivel.
+        const first = clip.frames[0]!;
+        const oppositeYawDeg = first.bodyYaw + 180;
+        await bot.look((oppositeYawDeg * Math.PI) / 180, 0, true);
+      }
+      const playResult = await player.play(clip, {
+        align: useAlign,
         onFrame: (i, pose) => {
           const dev = Math.hypot(pose.x - bot.entity.position.x, pose.z - bot.entity.position.z);
           deviations.push(dev);
@@ -63,6 +71,7 @@ bot.once('spawn', () => {
         ok: true,
         clip: clipSpec,
         ticks: clip.frames.length,
+        align: useAlign ? { ticks: playResult.alignTicks, snapped: playResult.alignSnapped } : undefined,
         maxHorizontalDeviation: round3(maxDev),
         meanHorizontalDeviation: round3(deviations.reduce((a, b) => a + b, 0) / deviations.length),
         endDistanceFromStart: round3(end.distanceTo(start)),

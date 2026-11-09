@@ -1,11 +1,19 @@
 import type { Bot } from 'mineflayer';
 import type { MovementClip } from '../clips/types.js';
 import { degToRad, poseForFrame, radToDeg, yawAdjustmentFor } from '../clips/playback.js';
+import { alignToClip, type AlignOptions } from './align.js';
 import { checkClipRoom } from './room-check.js';
 
 export interface ClipPlayerOptions {
   /** Per-frame hook (logging, assertions). Called before applying the pose. */
   onFrame?: (frameIndex: number, pose: { x: number; y: number; z: number; bodyYaw: number; headYaw: number; pitch: number }) => void;
+  /**
+   * Swivel toward the clip's first frame before playing (LOADED_* behaviour).
+   * `true` = defaults (6°/tick yaw, 4°/tick pitch, 1.5° epsilon, 60-tick cap).
+   * The yaw adjustment is recomputed after alignment, like the original which
+   * snapshots orientation at playback start.
+   */
+  align?: boolean | AlignOptions;
 }
 
 /**
@@ -43,12 +51,21 @@ export class ClipPlayer {
     return checkClipRoom(this.bot, clip);
   }
 
-  async play(clip: MovementClip, options: ClipPlayerOptions = {}): Promise<void> {
+  async play(clip: MovementClip, options: ClipPlayerOptions = {}): Promise<{ alignTicks: number; alignSnapped: boolean }> {
     if (clip.frames.length === 0) throw new RangeError('cannot play an empty clip');
     this.stopped = false;
 
     const origin = this.bot.entity.position.clone();
+    let alignTicks = 0;
+    let alignSnapped = false;
+    if (options.align) {
+      const r = await alignToClip(this.bot, clip, typeof options.align === 'object' ? options.align : {});
+      alignTicks = r.ticks;
+      alignSnapped = r.snapped;
+    }
     // Mineflayer yaw is radians -> convert to clip units (degrees).
+    // Computed after alignment (if any), like the original which snapshots
+    // orientation at playback start.
     const yawAdjustment = yawAdjustmentFor(radToDeg(this.bot.entity.yaw), clip);
 
     try {
@@ -74,6 +91,7 @@ export class ClipPlayer {
       this.bot.setControlState('sprint', false);
       this.bot.setControlState('sneak', false);
     }
+    return { alignTicks, alignSnapped };
   }
 
   /**

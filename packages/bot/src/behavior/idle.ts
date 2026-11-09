@@ -69,7 +69,7 @@ export interface IdleBotOptions {
  * Idle loop ported from `MimicRoutine.startJimsMineIdleClip`:
  * 60% movement clip, 40% look clip(s).
  */
-export async function runIdleLoop(options: IdleBotOptions, play: (clip: MovementClip) => Promise<void>): Promise<never> {
+export async function runIdleLoop(options: IdleBotOptions, play: (clip: MovementClip) => Promise<unknown>): Promise<never> {
   const { movement, look, movementChance = 0.6, random = Math.random } = options;
   for (;;) {
     const chooseMovement = random() < movementChance;

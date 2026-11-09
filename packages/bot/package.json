@@ -8,6 +8,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
+    "verify:align": "tsx scripts/verify-align.ts",
     "verify:room-check": "tsx scripts/verify-room-check.ts",
     "verify:jump": "tsx scripts/verify-jump.ts"
   },
