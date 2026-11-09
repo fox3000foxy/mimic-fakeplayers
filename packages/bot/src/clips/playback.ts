@@ -9,6 +9,19 @@ export function wrapDegrees(degrees: number): number {
 }
 
 /**
+ * Clip angles are stored in degrees (Minecraft convention). Mineflayer's
+ * `entity.yaw` / `bot.look(yaw, pitch)` use radians. Convert at the boundary —
+ * never mix units inside the math.
+ */
+export function degToRad(degrees: number): number {
+  return (degrees * Math.PI) / 180;
+}
+
+export function radToDeg(radians: number): number {
+  return (radians * 180) / Math.PI;
+}
+
+/**
  * Rotate a relative (x, z) offset by `degrees` around Y, mirroring
  * `MovementClipPlaybackController.rotate` (rotation matrix on x/z, y kept).
  */

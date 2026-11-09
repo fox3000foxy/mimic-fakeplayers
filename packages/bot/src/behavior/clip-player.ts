@@ -1,6 +1,7 @@
 import type { Bot } from 'mineflayer';
 import type { MovementClip } from '../clips/types.js';
-import { poseForFrame, yawAdjustmentFor } from '../clips/playback.js';
+import { degToRad, poseForFrame, radToDeg, yawAdjustmentFor } from '../clips/playback.js';
+import { checkClipRoom } from './room-check.js';
 
 export interface ClipPlayerOptions {
   /** Per-frame hook (logging, assertions). Called before applying the pose. */
@@ -34,12 +35,21 @@ export class ClipPlayer {
     return this.stopped;
   }
 
+  /**
+   * Pre-check: run the `hasRoom`/`hasGroundSupport` sweep before playing.
+   * Returns the check result without playing anything.
+   */
+  checkRoom(clip: MovementClip) {
+    return checkClipRoom(this.bot, clip);
+  }
+
   async play(clip: MovementClip, options: ClipPlayerOptions = {}): Promise<void> {
     if (clip.frames.length === 0) throw new RangeError('cannot play an empty clip');
     this.stopped = false;
 
     const origin = this.bot.entity.position.clone();
-    const yawAdjustment = yawAdjustmentFor(this.bot.entity.yaw, clip);
+    // Mineflayer yaw is radians -> convert to clip units (degrees).
+    const yawAdjustment = yawAdjustmentFor(radToDeg(this.bot.entity.yaw), clip);
 
     for (let i = 0; i < clip.frames.length; i++) {
       if (this.stopped) throw new Error('clip playback stopped');
@@ -48,7 +58,8 @@ export class ClipPlayer {
       options.onFrame?.(i, pose);
 
       // Head + pitch exactly like the original: headYaw/pitch per frame.
-      await this.bot.look(pose.headYaw, pose.pitch, true);
+      // bot.look takes radians in the same sign convention as the clips.
+      await this.bot.look(degToRad(pose.headYaw), degToRad(pose.pitch), true);
 
       // State flags exactly like the original: sprinting/crouching per frame.
       this.bot.setControlState('sprint', frame.sprinting);
@@ -76,6 +87,7 @@ export class ClipPlayer {
     this.bot.clearControlStates();
     if (dist > 0.05) {
       // Face the movement direction, then walk forward for one tick.
+      // Radians throughout (mineflayer convention), no clip units involved.
       const yaw = Math.atan2(-dx, -dz);
       await this.bot.look(yaw, 0, true);
       this.bot.setControlState('forward', true);

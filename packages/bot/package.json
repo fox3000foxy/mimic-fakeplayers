@@ -7,10 +7,12 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "verify:room-check": "tsx scripts/verify-room-check.ts"
   },
   "dependencies": {
-    "mineflayer": "^4.27.0"
+    "mineflayer": "^4.27.0",
+    "vec3": "^0.1.10"
   },
   "devDependencies": {
     "@types/node": "^22.9.0",
