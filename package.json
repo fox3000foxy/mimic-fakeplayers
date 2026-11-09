@@ -7,9 +7,10 @@
   "scripts": {
     "build": "tsc -p packages/bot",
     "typecheck": "tsc --noEmit -p packages/bot",
-    "verify": "tsx packages/bot/scripts/verify-clips.ts && tsx packages/bot/scripts/verify-room-check.ts",
+    "verify": "tsx packages/bot/scripts/verify-clips.ts && tsx packages/bot/scripts/verify-room-check.ts && tsx packages/bot/scripts/verify-jump.ts",
     "verify:clips": "tsx packages/bot/scripts/verify-clips.ts",
     "verify:room": "tsx packages/bot/scripts/verify-room-check.ts",
+    "verify:jump": "tsx packages/bot/scripts/verify-jump.ts",
     "example:idle": "tsx packages/bot/examples/idle-bot.ts"
   },
   "workspaces": [

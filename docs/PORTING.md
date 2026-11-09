@@ -11,7 +11,7 @@
 | `tick()` pose math | `poseForFrame` | exact |
 | LRU selection (`usage.json`) | `ClipLibrary` (in-memory LRU) | same policy, not persisted |
 | 60/40 idle slot | `runIdleLoop` | exact probabilities |
-| `entity.moveTo` per tick | `ClipPlayer.stepToward` (walk 1 tick) | **approximate** (see below) |
+| `entity.moveTo` per tick | `ClipPlayer.stepToward` (walk 1 tick + `jump` on `jumped` frames) | approximate: vanilla physics carries the arc; sprint needs food+forward so sprint clips run slower than recorded |
 | `hasRoom` / `hasGroundSupport` | `src/behavior/room-check.ts` (`checkClipRoom`) | ported with documented approximations (`isFaceSturdy` → any solid shape; unknown chunks fail-safe). `RoomCheckBot` interface keeps it testable without a server; `scripts/verify-room-check.ts` covers wall/gap/jump/unloaded cases |
 | `LOADED_*` swivel alignment | **not ported yet** | TODO |
 | LOITER/FOLLOW procedural | **not ported yet** | TODO (`docs/ANALYSIS.md` §4 has the recipe) |

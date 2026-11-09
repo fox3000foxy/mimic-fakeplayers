@@ -8,7 +8,8 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "verify:room-check": "tsx scripts/verify-room-check.ts"
+    "verify:room-check": "tsx scripts/verify-room-check.ts",
+    "verify:jump": "tsx scripts/verify-jump.ts"
   },
   "dependencies": {
     "mineflayer": "^4.27.0",

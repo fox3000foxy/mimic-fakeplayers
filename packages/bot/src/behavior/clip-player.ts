@@ -51,25 +51,29 @@ export class ClipPlayer {
     // Mineflayer yaw is radians -> convert to clip units (degrees).
     const yawAdjustment = yawAdjustmentFor(radToDeg(this.bot.entity.yaw), clip);
 
-    for (let i = 0; i < clip.frames.length; i++) {
-      if (this.stopped) throw new Error('clip playback stopped');
-      const frame = clip.frames[i]!;
-      const pose = poseForFrame(clip, i, origin, yawAdjustment);
-      options.onFrame?.(i, pose);
+    try {
+      for (let i = 0; i < clip.frames.length; i++) {
+        if (this.stopped) throw new Error('clip playback stopped');
+        const frame = clip.frames[i]!;
+        const pose = poseForFrame(clip, i, origin, yawAdjustment);
+        options.onFrame?.(i, pose);
 
-      // Head + pitch exactly like the original: headYaw/pitch per frame.
-      // bot.look takes radians in the same sign convention as the clips.
-      await this.bot.look(degToRad(pose.headYaw), degToRad(pose.pitch), true);
+        // Head + pitch exactly like the original: headYaw/pitch per frame.
+        // bot.look takes radians in the same sign convention as the clips.
+        await this.bot.look(degToRad(pose.headYaw), degToRad(pose.pitch), true);
 
-      // State flags exactly like the original: sprinting/crouching per frame.
-      this.bot.setControlState('sprint', frame.sprinting);
-      this.bot.setControlState('sneak', frame.crouching);
+        // State flags exactly like the original: sprinting/crouching per frame.
+        this.bot.setControlState('sprint', frame.sprinting);
+        this.bot.setControlState('sneak', frame.crouching);
 
-      await this.stepToward(pose);
+        await this.stepToward(frame, pose);
+      }
+    } finally {
+      this.bot.setControlState('forward', false);
+      this.bot.setControlState('jump', false);
+      this.bot.setControlState('sprint', false);
+      this.bot.setControlState('sneak', false);
     }
-
-    this.bot.setControlState('sprint', false);
-    this.bot.setControlState('sneak', false);
   }
 
   /**
@@ -77,22 +81,35 @@ export class ClipPlayer {
    * The original teleports; we approximate with velocity control so the bot
    * stays server-legal. Clips were recorded at human speeds (<= ~0.7
    * blocks/tick), so one tick of walking keeps up on flat ground.
+   *
+   * Jump: on `jumped` frames (ground -> air transition with dy > 0 in the
+   * original) the bot presses jump for that tick — like the recorded impulse.
+   * Subsequent airborne frames keep walking forward without re-pressing.
+   *
+   * Note: only `forward`/`jump` are managed here. `sprint`/`sneak` are owned
+   * by `play()` per frame — a previous version called `clearControlStates()`
+   * here, which silently wiped them every tick (sprint clips never sprinted).
    */
-  private async stepToward(pose: { x: number; y: number; z: number }): Promise<void> {
+  private async stepToward(
+    frame: { jumped: boolean },
+    pose: { x: number; y: number; z: number },
+  ): Promise<void> {
     const pos = this.bot.entity.position;
     const dx = pose.x - pos.x;
     const dz = pose.z - pos.z;
     const dist = Math.hypot(dx, dz);
 
-    this.bot.clearControlStates();
     if (dist > 0.05) {
       // Face the movement direction, then walk forward for one tick.
       // Radians throughout (mineflayer convention), no clip units involved.
       const yaw = Math.atan2(-dx, -dz);
       await this.bot.look(yaw, 0, true);
       this.bot.setControlState('forward', true);
+      // Jump pressed only on the impulse frame; vanilla physics carries the arc.
+      this.bot.setControlState('jump', frame.jumped);
       await this.bot.waitForTicks(1);
       this.bot.setControlState('forward', false);
+      this.bot.setControlState('jump', false);
     } else {
       // Stationary (look clips): just wait one tick.
       await this.bot.waitForTicks(1);
