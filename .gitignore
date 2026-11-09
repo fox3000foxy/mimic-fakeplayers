@@ -3,6 +3,22 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# Local test server (jar, world data, logs, generated configs — reproducible via test-server/setup.sh)
+test-server/server.jar
+test-server/libraries/
+test-server/versions/
+test-server/world/
+test-server/world_nether/
+test-server/world_the_end/
+test-server/logs/
+test-server/*.log
+test-server/usercache.json
+test-server/ops.json
+test-server/eula.txt
+test-server/server.properties
+test-server/banned-*.json
+test-server/whitelist.json
+
 # Décompilation et artefacts du mod original (branche reference/decomp uniquement)
 classes/
 data/

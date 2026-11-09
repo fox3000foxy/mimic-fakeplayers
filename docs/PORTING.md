@@ -40,12 +40,15 @@ Consequences:
 
 ## Suggested next steps
 
-1. Room/ground pre-check per clip (`hasRoom` + `hasGroundSupport`).
-2. Jump handling on `jumped` frames.
+1. ~~Room/ground pre-check per clip (`hasRoom` + `hasGroundSupport`).~~ Done (`room-check.ts`).
+2. ~~Jump handling on `jumped` frames.~~ Done (impulse press in `stepToward`).
 3. Swivel alignment before playback (6°/tick body, 9°/tick head, 60-tick cap).
 4. Procedural LOITER/FOLLOW (`ANALYSIS.md` §4) for between-clip behaviour.
 5. `suspicion` auto-trigger (e.g. on sound without LOS) — the mod never wired it.
 6. Persist LRU usage to disk (`usage.json` equivalent).
+7. ~~Live test against a real server.~~ Done (`test-server/` + `examples/live-check.ts`):
+   flat-world results — `loaded#3`: mean dev 6 cm; `meeting#1`: mean 33 cm,
+   max 85 cm, 13.29/13.41 blocks tracked (99 %), 4 jumps cleared.
 
 ## Should we train a model?
 

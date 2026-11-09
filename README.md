@@ -19,13 +19,31 @@ selection/loo­k policies that made the original entity feel alive.
 
 ```bash
 npm install
-npm run verify      # offline: parses all CSVs, checks vs summary.json
+npm run verify      # offline: clips + room-check + jump (no server needed)
 npm run typecheck   # tsc --noEmit
 npm run build       # tsc -> packages/bot/dist
 
 # Against a test server (default localhost:25565):
 MC_HOST=localhost MC_PORT=25565 MC_USERNAME=fakeplayer1 npm run example:idle
+
+# Live tracking check (needs test-server running, see below):
+MC_CLIP="loaded__loaded_movement_clips#3" npm run example:live-check
 ```
+
+## Local test server
+
+`test-server/` holds scripts for an ephemeral vanilla 1.21.1 server
+(flat world, peaceful, offline mode). The jar/world/logs are git-ignored and
+reproduced by setup:
+
+```bash
+npm run test-server:start   # downloads jar once, writes eula/props, runs on :25565
+MC_CLIP="meeting__meeting_clips_1-5#1" npm run example:live-check
+```
+
+First live results (flat world, peaceful): `loaded#3` — mean deviation 6 cm,
+tracked 0.99 of 3.71 blocks (short clip, bot lag); `meeting#1` — mean 33 cm,
+max 85 cm, 13.29 of 13.41 blocks (99 %), 4 jumps cleared.
 
 ## Design (one paragraph)
 
